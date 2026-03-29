@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGPT-like Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn">+ New Chat</button>
+                <div class="model-selector">
+                    <label for="model-select">Model:</label>
+                    <select id="model-select">
+                        <optgroup label="Text Models">
+                            <option value="meta-llama/Llama-3.1-8B-Instruct:cerebras">Llama 3.1 8B (Cerebras)</option>
+                            <option value="deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B">DeepSeek R1 1.5B</option>
+                            <option value="google/gemma-2-2b-it">Gemma 2 2B IT</option>
+                            <option value="mistralai/Mistral-7B-Instruct-v0.2">Mistral 7B Instruct</option>
+                            <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5 7B Instruct</option>
+                        </optgroup>
+                        <optgroup label="Vision Models">
+                            <option value="meta-llama/Llama-3.2-11B-Vision-Instruct">Llama 3.2 11B Vision</option>
+                            <option value="openai/gpt-4o-mini">GPT-4o Mini (Vision)</option>
+                        </optgroup>
+                        <optgroup label="Image Generation">
+                            <option value="stabilityai/stable-diffusion-xl-base-1.0">Stable Diffusion XL</option>
+                            <option value="kandinsky-community/kandinsky-3">Kandinsky 3</option>
+                        </optgroup>
+                        <optgroup label="Groq Models (Fast & Free)">
+                            <option value="groq/llama-3.1-8b-instant">Groq Llama 3.1 8B Instant</option>
+                            <option value="groq/llama-3.1-70b-versatile">Groq Llama 3.1 70B Versatile</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+            <div class="sidebar-content">
+                <div class="chat-list">
+                    <div class="chat-item active">Current Chat</div>
+                    <div class="chat-item">Previous Chat 1</div>
+                    <div class="chat-item">Previous Chat 2</div>
+                    <!-- Add more as needed -->
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages will be appended here -->
+                </div>
+                <div class="input-container">
+                    <div class="input-controls">
+                        <input type="text" id="message-input" placeholder="Type your message here..." />
+                        <div class="input-buttons">
+                            <button id="voice-btn" title="Voice input">🎤</button>
+                            <button id="upload-btn" title="Upload file or image">📎</button>
+                            <input type="file" id="file-input" accept="image/*,.pdf,.txt,.doc,.docx" style="display: none;">
+                            <button id="send-button">Send</button>
+                        </div>
+                    </div>
+                    <div id="file-preview" class="file-preview" style="display: none;"></div>
+                    <div class="audio-controls">
+                        <button id="speak-btn" title="Speak last response">🔊</button>
+                        <button id="stop-speak-btn" title="Stop speaking" style="display: none;">⏹️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
